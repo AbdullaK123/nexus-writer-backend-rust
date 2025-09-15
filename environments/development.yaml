@@ -1,0 +1,155 @@
+# Development Configuration
+environment: development
+debug: true
+
+# Database Configuration
+database:
+  host: localhost
+  port: 5432
+  username: app_user
+  password: password  # Will be overridden by APP__DATABASE__PASSWORD if set
+  name: app_dev_db
+  pool_size: 10
+  max_connections: 20
+  connection_timeout: 30
+  ssl_mode: disable
+  auto_migrate: true
+  log_queries: true
+
+# Redis Configuration
+redis:
+  host: localhost
+  port: 6379
+  password: ""  # Will be overridden by APP__REDIS__PASSWORD if set
+  database: 0
+  pool_size: 10
+  connection_timeout: 5
+  max_retries: 3
+  key_prefix: "myapp:dev:"
+
+# Server Configuration
+server:
+  host: 0.0.0.0
+  port: 8000  # Will be overridden by APP__SERVER__PORT if set
+  workers: 1
+  keep_alive: 75
+  client_timeout: 30
+  shutdown_timeout: 10
+  request_size_limit: 10MB
+
+# CORS Configuration
+cors:
+  enabled: true
+  allowed_origins:
+    - "http://localhost:8000"
+    - "http://localhost:8001"
+    - "http://127.0.0.1:8000"
+  allowed_methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - PATCH
+    - OPTIONS
+  allowed_headers:
+    - "Content-Type"
+    - "Authorization"
+    - "X-Requested-With"
+    - "Accept"
+    - "Origin"
+    - "Cookie"
+  expose_headers:
+    - "X-Total-Count"
+    - "X-Rate-Limit-Remaining"
+  allow_credentials: true
+  max_age: 3600
+
+# Session & Cookie Configuration
+session:
+  # Cookie settings
+  cookie_name: "session_id"
+  cookie_secret: "your-32-character-secret-key-here!"  # Set APP__SESSION__COOKIE_SECRET in production
+  cookie_secure: false  # HTTP OK for dev
+  cookie_http_only: true
+  cookie_same_site: "lax"
+  cookie_path: "/"
+  cookie_domain: null
+
+  # Session behavior
+  session_timeout: 86400  # 24 hours
+  extend_on_activity: true
+  cleanup_interval: 3600
+  max_sessions_per_user: 5
+
+  # Database session storage
+  sessions_table: "user_sessions"
+  cleanup_expired: true
+
+# Logging Configuration
+logging:
+  level: debug
+  format: pretty
+  log_requests: true
+  log_responses: false
+  log_sql: true
+  sanitize_headers:
+    - "Cookie"
+    - "Set-Cookie"
+
+# Security Settings
+security:
+  # Argon2 password hashing
+  argon2:
+    variant: "argon2id"  # Most secure variant
+    memory_cost: 19456   # 19 MiB (reduced for dev)
+    time_cost: 2         # 2 iterations (fast for dev)
+    parallelism: 1       # Single thread for dev
+    hash_length: 32      # 32 bytes output
+    salt_length: 16      # 16 bytes salt
+
+  # Password policy
+  password_min_length: 8
+  password_require_uppercase: true
+  password_require_lowercase: true
+  password_require_numbers: true
+  password_require_symbols: false  # Optional for dev
+
+  # Auth security
+  rate_limiting: false
+  csrf_protection: true
+  csrf_cookie_name: "csrf_token"
+
+  # Login security
+  max_login_attempts: 5
+  lockout_duration: 900  # 15 minutes
+  remember_me_duration: 2592000  # 30 days
+
+# Feature Flags
+features:
+  registration_enabled: true
+  email_verification: false
+  password_reset: true
+  remember_me: true
+  concurrent_session_limit: true
+  session_activity_tracking: true
+  password_strength_meter: true
+
+# External Services
+external:
+  email_service:
+    provider: console
+    from_address: "dev@localhost"
+
+  storage:
+    provider: local
+    base_path: "./storage/dev"
+    max_file_size: 50MB
+
+# Development Tools
+dev_tools:
+  hot_reload: true
+  api_docs: true
+  profiler: true
+  query_inspector: true
+  session_inspector: true
+  password_test_mode: true  # Allow weaker passwords in dev

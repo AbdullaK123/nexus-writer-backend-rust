@@ -1,0 +1,11 @@
+[package]
+name = "nexus-writer-backend-rust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.99"
+config = "0.15.16"
+serde = { version = "1.0.224", features = ["derive"] }
+serde_yaml = "0.9.34"
+tokio = { version = "1.47.1", features = ["macros", "rt-multi-thread"] }
